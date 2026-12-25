@@ -34,7 +34,7 @@ export type PuzzleViewerProps = {
 };
 
 const UNPAINTED_COLOR = '#3f4c66';
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeInOut = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
 function StickerMesh({
   index,
@@ -310,6 +310,7 @@ export function PuzzleViewer(props: PuzzleViewerProps) {
     >
       {overlay && <div className="pointer-events-none absolute inset-0 z-10">{overlay}</div>}
       <Canvas
+        frameloop={anim || autoRotate ? 'always' : 'demand'}
         key={puzzle.id}
         dpr={[1, 2]}
         camera={camera}

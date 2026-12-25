@@ -214,7 +214,7 @@ describe('store: diagnostics and solving', () => {
     expect(store().highlightStickers.length).toBeGreaterThan(0);
   });
 
-  it('solves a scrambled 2×2 through the fallback solver path and records final state', async () => {
+  it('keeps a scrambled 2x2 ready for step-by-step playback', async () => {
     reset('2x2');
     const p = getPuzzle('2x2');
     const store = () => useAppStore.getState();
@@ -229,9 +229,9 @@ describe('store: diagnostics and solving', () => {
     const moves = s.solution!.moves;
     expect(moves.length).toBeGreaterThan(0);
     expect(s.sequence?.moves).toEqual(moves);
-    expect(s.cursor).toBe(moves.length);
-    expect(s.state).toEqual(applyMoves(scrambled, moves.map((m) => p.moveByName[m])));
-    expect(isStrictlySolved(p, s.state)).toBe(true);
+    expect(s.cursor).toBe(0);
+    expect(s.state).toEqual(scrambled);
+    expect(isStrictlySolved(p, applyMoves(scrambled, moves.map((m) => p.moveByName[m])))).toBe(true);
     expect(s.diagnostic?.legal).toBe(true);
     expect(s.anim).toBeNull();
     expect(s.isPlaying).toBe(false);

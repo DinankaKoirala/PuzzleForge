@@ -429,20 +429,17 @@ export const useAppStore = create<AppState & AppActions>((set, get) => ({
       const cur = get();
       if (cur.puzzleId !== puzzleId) return;
       const base = state.slice();
-      const defs = sol.moves.map((nm) => puzzle.moveByName[nm]);
-      const finalState = applyMoves(base, defs);
-      const finalReport = diagnose(puzzle, finalState);
       set({
         solution: sol,
         sequence: { label: sol.moves.length ? 'Solver solution' : 'Already solved', kind: 'solution', base, moves: sol.moves, solution: sol },
-        cursor: sol.moves.length,
-        state: finalState,
+        cursor: 0,
+        state: base,
         isPlaying: false,
         anim: null,
         solveStatus: 'done',
         solveError: null,
         solveProgress: null,
-        diagnostic: finalReport,
+        diagnostic: report,
         selectedIssueId: null,
         highlightStickers: [],
         loadedPatternId: null,
@@ -458,7 +455,7 @@ export const useAppStore = create<AppState & AppActions>((set, get) => ({
       };
       void addSolveRecord(rec).then(() => get().loadHistory());
       void saveSolutionCache(cacheKey, puzzleId, sol);
-      get().notify(`Solved ${puzzle.shortName} in ${sol.moves.length} moves (${Math.round(performance.now() - t0)} ms wall time). Press Play to watch it.`, 'success');
+      get().notify(`Solution ready for ${puzzle.shortName} in ${sol.moves.length} moves (${Math.round(performance.now() - t0)} ms wall time). Use Next or Play to watch it.`, 'success');
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       if (get().puzzleId === puzzleId) {
