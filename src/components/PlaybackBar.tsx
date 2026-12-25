@@ -167,7 +167,7 @@ export function PlaybackBar({ compact = false }: { compact?: boolean }) {
 
       <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-slate-700/50">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-indigo-400 transition-[width] duration-200"
+          className="h-full rounded-full bg-amber-300 transition-[width] duration-200"
           style={{ width: `${pct}%` }}
         />
       </div>

@@ -69,16 +69,16 @@ function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#070a14]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#1c1c1b]/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-4 gap-y-3 px-3 py-3 sm:px-5 lg:flex-nowrap">
         <div className="flex min-w-0 flex-1 items-center gap-3 lg:flex-none">
-          <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 via-sky-400 to-indigo-500 text-slate-950 shadow-lg shadow-cyan-500/25">
+          <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-stone-200 text-stone-900">
             <Icon name="cube" className="h-6 w-6" />
             <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#070a14] bg-emerald-400" />
           </div>
           <div className="min-w-0">
             <div className="flex items-baseline gap-2">
-              <h1 className="bg-gradient-to-r from-cyan-100 via-sky-200 to-indigo-200 bg-clip-text text-xl font-extrabold tracking-tight text-transparent">
+              <h1 className="text-stone-100 text-xl font-extrabold tracking-tight">
                 PuzzleForge
               </h1>
               <span className="hidden rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 sm:inline">
@@ -120,7 +120,7 @@ function Header() {
                   aria-selected={active}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition ${
                     active
-                      ? 'bg-gradient-to-b from-cyan-300 to-sky-400 text-slate-950 shadow-md shadow-cyan-500/20'
+                      ? 'bg-amber-200 text-stone-950'
                       : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-100'
                   }`}
                   onClick={() => setActiveTab(t.id)}

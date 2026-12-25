@@ -2,11 +2,11 @@
 
 :root {
   color-scheme: dark;
-  --bg: #070a14;
-  --panel: rgba(15, 20, 38, 0.78);
-  --border: rgba(148, 163, 184, 0.16);
-  --accent: #38bdf8;
-  --accent2: #a78bfa;
+  --bg: #151411;
+  --panel: rgba(35, 33, 30, 0.95);
+  --border: rgba(190, 175, 150, 0.18);
+  --accent: #e6b451;
+  --accent2: #c8896a;
   --good: #34d399;
   --bad: #fb7185;
   --warn: #fbbf24;
@@ -21,11 +21,7 @@ body,
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1100px 600px at 12% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
-    radial-gradient(900px 600px at 100% 0%, rgba(167, 139, 250, 0.14), transparent 55%),
-    radial-gradient(900px 700px at 50% 120%, rgba(52, 211, 153, 0.08), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: #e2e8f0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -40,16 +36,15 @@ body {
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(20, 27, 50, 0.86), rgba(12, 17, 33, 0.86));
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px -28px rgba(0, 0, 0, 0.7);
 }
 
 .panel-soft {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: #201f1c;
+  border: 1px solid var(--border);
   border-radius: 14px;
 }
 
@@ -83,13 +78,13 @@ body {
   cursor: not-allowed;
 }
 .btn-primary {
-  color: #04121f;
-  background: linear-gradient(135deg, #67e8f9, #38bdf8 45%, #818cf8);
-  border-color: rgba(186, 230, 253, 0.5);
-  box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.9);
+  color: #241b0b;
+  background: var(--accent);
+  border-color: #e6b451;
+  box-shadow: 0 8px 18px -14px rgba(230, 180, 81, 0.35);
 }
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #a5f3fc, #7dd3fc 45%, #a5b4fc);
+  background: #f0ca79;
   border-color: rgba(224, 242, 254, 0.8);
 }
 .btn-danger {
@@ -138,9 +133,9 @@ body {
   border-color: rgba(148, 163, 184, 0.4);
 }
 .chip-active {
-  color: #062033;
-  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
-  border-color: rgba(186, 230, 253, 0.8);
+  color: #241b0b;
+  background: var(--accent);
+  border-color: #e6b451;
 }
 
 .input {
@@ -172,10 +167,7 @@ body {
 }
 
 .stage-bg {
-  background:
-    radial-gradient(60% 55% at 50% 42%, rgba(56, 189, 248, 0.13), transparent 70%),
-    radial-gradient(40% 40% at 78% 78%, rgba(167, 139, 250, 0.12), transparent 70%),
-    linear-gradient(180deg, rgba(8, 13, 28, 0.4), rgba(4, 7, 16, 0.8));
+  background: #1b1a18;
 }
 
 .range {

@@ -39,13 +39,13 @@ export function PuzzlePicker() {
   return (
     <div className="relative" ref={wrapRef}>
       <button
-        className="flex w-full items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-950/45 px-3 py-2 text-left transition hover:border-cyan-300/40 hover:bg-slate-900/60 sm:min-w-[250px]"
+        className="flex w-full items-center gap-2.5 rounded-2xl border border-white/10 bg-stone-800 px-3 py-2 text-left transition hover:border-amber-200/40 hover:bg-stone-700 sm:min-w-[250px]"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
         data-testid="puzzle-picker"
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-400/25 to-indigo-400/20 text-cyan-200 ring-1 ring-cyan-300/25">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-stone-700 text-amber-200 ring-1 ring-white/10">
           <Icon name="cube" className="h-[18px] w-[18px]" />
         </span>
         <span className="min-w-0 flex-1">

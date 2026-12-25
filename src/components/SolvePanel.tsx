@@ -173,10 +173,6 @@ export function SolvePanel() {
       <div className="flex min-w-0 flex-col gap-4">
         <SolveStage />
         <PlaybackBar />
-        <RecentSolves />
-        <div className="panel-soft flex-1 basis-full px-4 py-3 text-xs leading-relaxed text-slate-400 sm:basis-auto">
-          <span className="font-semibold text-slate-200">{puzzle.name}.</span> {puzzle.description}
-        </div>
       </div>
 
       <div className="flex min-w-0 flex-col gap-4">
@@ -326,7 +322,19 @@ export function SolvePanel() {
           )}
         </section>
 
-        <DiagnosticsPanel />
+        <details className="group">
+          <summary className="panel-soft flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-100 transition-colors hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+            <span>More tools <span className="ml-2 text-xs font-normal text-slate-400">Diagnostics &amp; history</span></span>
+            <span aria-hidden="true" className="text-lg text-cyan-300 transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <div className="mt-3 flex flex-col gap-4">
+            <DiagnosticsPanel />
+            <RecentSolves />
+            <div className="panel-soft px-4 py-3 text-xs leading-relaxed text-slate-400">
+              <span className="font-semibold text-slate-200">{puzzle.name}.</span> {puzzle.description}
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   );
