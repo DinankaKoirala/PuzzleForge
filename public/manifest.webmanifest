@@ -1,0 +1,12 @@
+{
+  "name": "PuzzleForge — Universal Puzzle Solver Studio",
+  "short_name": "PuzzleForge",
+  "description": "Solve, scan, paint and play with cubes, cuboids and polyhedral twisty puzzles. Fully offline.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d17",
+  "theme_color": "#0b0d17",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
